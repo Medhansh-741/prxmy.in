@@ -3,7 +3,7 @@ import { Newsreader } from "next/font/google";
 import Link from "next/link";
 import Image from "next/image";
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
-import { SiArxiv, SiX } from "react-icons/si";
+import { SiArxiv, SiGoogledrive, SiX } from "react-icons/si";
 import { awsVideo } from "@/content";
 import "./page.css";
 
@@ -11,6 +11,7 @@ const headline = Newsreader({ subsets: ["latin"], weight: "600" });
 
 const sourceUrl = "https://github.com/AWS-env/environmental-hacks";
 const appUrl = "https://main.dz3ac51z9uzpr.amplifyapp.com/";
+const driveUrl = "https://drive.google.com/drive/folders/1nN76eUn0DXyOeZ4ZIC2yPzpDYm_3X1J8?usp=sharing";
 const paperUrl = "https://arxiv.org/pdf/2604.04809";
 const articleUrl = "https://news.mit.edu/2025/explained-generative-ai-environmental-impact-0117";
 const description = "EcoAudit helps spot unnecessary work that can waste computing power and energy. It checks code, AWS logs, and test reports without building or running your app. No LLM. No machine learning.";
@@ -82,7 +83,13 @@ export default function AwsEnv() {
             <div className="eco-projectLinks">
               <a href={sourceUrl} {...external} className="eco-primary">GitHub repository</a>
               <a href={appUrl} {...external} className="eco-primary">Deployed app</a>
-              <a href={sourceUrl + "#run-the-scanner-locally"} {...external} className="eco-local">Run locally</a>
+              <div className="eco-secondaryLinks">
+                <a href={sourceUrl + "#run-the-scanner-locally"} {...external} className="eco-local">Run locally</a>
+                <a href={driveUrl} {...external} className="eco-local">
+                  <SiGoogledrive aria-hidden="true" />
+                  Google Drive
+                </a>
+              </div>
             </div>
           </section>
 
